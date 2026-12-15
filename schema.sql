@@ -16,15 +16,15 @@ CREATE TABLE coursees (
     description VARCHAR(100) NOT NULL,
     formateur VARCHAR(100) NOT NULL,
 
-    niveau VARCHAR(20) NOT NULL,
-    langue VARCHAR(2) NOT NULL DEFAULT 'fr',
+    niveau ENUM("debutant" ,"intermediaire","avance") NOT NULL,
+    langue ENUM("fr" ,"ar" ,"en") NOT NULL DEFAULT 'fr',
     duree_heures DECIMAL(5,1) NOT NULL,
 
     prix DECIMAL(10,2) NOT NULL DEFAULT 0,
     note DECIMAL(2,1),
     nombre_inscrits INT NOT NULL DEFAULT 0,
 
-    statut VARCHAR(20) NOT NULL DEFAULT 'brouillon',
+    statut ENUM("publie","brouillon") NOT NULL DEFAULT 'brouillon',
     date_publication DATE,
      
     category_id INT NOT NULL,
