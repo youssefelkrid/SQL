@@ -53,4 +53,22 @@ AND category_id = 12;
    titre = 'CSS3' 
    AND category_id = 12 ;
 
+ELECT  * FROM coursees WHERE statut = "publie" AND niveau = "debutant" AND langue = "fr" ;
 
+SELECT * FROM coursees WHERE prix  BETWEEN 100 AND 300 ;
+SELECT titre, formateur, prix
+     FROM coursees;
+
+     SELECT *
+FROM coursees
+WHERE titre LIKE '%JavaScript%';
+
+
+SELECT * FROM  coursees  ORDER BY date_publication DESC ;
+
+SELECT * FROM coursees ORDER BY note DESC  LIMIT 5 ;
+
+SELECT DISTINCT formateur  FROM coursees ;
+SELECT *
+FROM coursees
+WHERE note IS NULL;
