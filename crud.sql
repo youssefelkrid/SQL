@@ -72,3 +72,17 @@ SELECT DISTINCT formateur  FROM coursees ;
 SELECT *
 FROM coursees
 WHERE note IS NULL;
+
+SELECT coursees.titre, coursees.formateur, coursees.prix, categories.nom from coursees INNER JOIN categories ON coursees.category_id = categories.id ;
+SELECT COUNT(*) FROM coursees WHERE statut = "publie" ;
+SELECT  AVG(prix) FROM coursees ;
+SELECT ROUND((AVG(prix)),2) FROM coursees ;
+SELECT MIN(prix) FROM coursees ;
+SELECT MAX(prix) FROM coursees ;
+SELECT SUM( nombre_inscrits) FROM coursees ;
+SELECT SUM(prix *  nombre_inscrits) FROM coursees ;
+SELECT niveau , COUNT(*) AS nobmre  FROM coursees
+GROUP BY niveau ;
+SELECT formateur , SUM(nombre_inscrits) AS inscription FROM coursees
+GROUP BY formateur ;
+SELECT formateur , COUNT(*) AS nobmre  from coursees WHERE  statut = "publie" GROUP BY formateur having COUNT(*) >= 3 ;
